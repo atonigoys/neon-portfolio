@@ -50,7 +50,7 @@ ScrollReveal().reveal('.hero-content p, .about-content', { origin: 'right' });
 
 /* Typed JS - Typewriter Effect */
 const typedTextSpan = document.querySelector(".typing-text");
-const textArray = ["Frontend Developer", "Web Designer", "Creative Coder"];
+const textArray = ["Web Designer", "Web Developer"];
 const typingDelay = 100;
 const erasingDelay = 50;
 const newTextDelay = 2000; // Delay between current and next text

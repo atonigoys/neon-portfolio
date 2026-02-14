@@ -393,6 +393,13 @@ span.neon-accent {
     font-weight: 600;
 }
 
+.skill-box p {
+    font-size: 1.4rem;
+    margin-top: 1rem;
+    color: #ccc;
+    line-height: 1.4;
+}
+
 /* Projects Section */
 .projects {
     background: #0b0b0b;
