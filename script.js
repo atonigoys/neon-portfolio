@@ -45,8 +45,8 @@ ScrollReveal({
 
 ScrollReveal().reveal('.hero-content, .heading', { origin: 'top' });
 ScrollReveal().reveal('.hero-img, .skills-container, .projects-container, .contact form', { origin: 'bottom' });
-ScrollReveal().reveal('.hero-content h1, .about-img', { origin: 'left' });
-ScrollReveal().reveal('.hero-content p, .about-content', { origin: 'right' });
+ScrollReveal().reveal('.hero-content h1', { origin: 'left' });
+ScrollReveal().reveal('.hero-content p', { origin: 'right' });
 
 /* Typed JS - Typewriter Effect */
 const typedTextSpan = document.querySelector(".typing-text");
@@ -104,4 +104,56 @@ window.addEventListener("mousemove", function (e) {
         left: `${posX}px`,
         top: `${posY}px`
     }, { duration: 500, fill: "forwards" });
+});
+
+/* Image Modal Logic */
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close-modal');
+    const zoomIcons = document.querySelectorAll('.zoom-icon');
+
+    zoomIcons.forEach(icon => {
+        icon.addEventListener('click', (e) => {
+            const href = icon.getAttribute('href');
+            if (href && href !== '#' && !href.startsWith('javascript')) {
+                // Allow default behavior for external links
+                return;
+            }
+
+            e.preventDefault();
+            // Find the image within the same card
+            const card = icon.closest('.project-card-modern');
+            const img = card.querySelector('img');
+
+            if (img && modal && modalImg) {
+                modal.style.display = "flex";
+                // Trigger reflow
+                void modal.offsetWidth;
+                modal.classList.add('show');
+                modalImg.src = img.src;
+            }
+        });
+    });
+
+    const closeModal = () => {
+        if (modal) {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = "none";
+            }, 300); // Match transition duration
+        }
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    }
 });
